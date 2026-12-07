@@ -30,7 +30,16 @@ ENTRY = (
 )
 
 
+# The competition gates entry.txt at 1-240 characters. Enforced here so
+# an over-long call fails loudly at build time, not on the server.
+MAX_CHARS = 240
+
+
 def main() -> None:
+    if not 1 <= len(ENTRY) <= MAX_CHARS:
+        raise ValueError(
+            f"entry is {len(ENTRY)} chars, gate allows 1-{MAX_CHARS}"
+        )
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
